@@ -31,7 +31,7 @@ jobs:
           java-version: '17'
 
       # Usa el Gradle wrapper del repositorio (misma versión en local y en CI).
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: ¿Hay clave de firma?
         id: flag
