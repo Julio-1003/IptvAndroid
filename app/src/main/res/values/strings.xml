@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IPTV</string>
+
+    <!-- Catálogo -->
+    <string name="catalog_title">Canales (%1$d)</string>
+    <string name="action_refresh">Actualizar lista</string>
+    <string name="action_change_source">Cambiar lista</string>
+    <string name="search_label">Buscar canal</string>
+    <string name="search_clear">Borrar búsqueda</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_favorites">Favoritos</string>
+    <string name="filter_ungrouped">Sin grupo</string>
+    <string name="loading_playlist">Descargando lista de canales…</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="stale_banner">No se pudo actualizar (%1$s). Mostrando la lista guardada.</string>
+    <string name="empty_favorites">Aún no tienes favoritos. Pulsa ☆ en un canal para añadirlo.</string>
+    <string name="empty_search">No hay canales que coincidan con «%1$s».</string>
+    <string name="empty_group">Este grupo no tiene canales.</string>
+    <string name="empty_playlist">La lista no contiene canales reproducibles.</string>
+    <string name="favorite_add">Añadir %1$s a favoritos</string>
+    <string name="favorite_remove">Quitar %1$s de favoritos</string>
+
+    <!-- Errores de la lista -->
+    <string name="err_list_network">sin conexión o el servidor no responde</string>
+    <string name="err_list_http">el servidor respondió con el código %1$d</string>
+    <string name="err_list_invalid">el archivo descargado no es una lista M3U válida</string>
+    <string name="err_list_too_large">la lista supera el tamaño máximo permitido</string>
+    <string name="err_list_unknown">error inesperado</string>
+    <string name="err_list_title">No se pudo cargar la lista: %1$s.</string>
+
+    <!-- Cambiar lista -->
+    <string name="source_dialog_title">Lista de canales (M3U)</string>
+    <string name="source_dialog_hint">Dirección http(s) de la lista</string>
+    <string name="source_dialog_invalid">Introduce una dirección que empiece por http:// o https://</string>
+    <string name="source_dialog_default">Usar la predeterminada</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+
+    <!-- Reproductor -->
+    <string name="player_position">%1$d / %2$d · %3$s</string>
+    <string name="player_previous">◀ Anterior</string>
+    <string name="player_next">Siguiente ▶</string>
+    <string name="player_fullscreen">Pantalla completa</string>
+    <string name="player_exit_fullscreen">Salir de pantalla completa</string>
+    <string name="player_back">Volver a la lista</string>
+    <string name="player_skip">Probar el siguiente</string>
+    <string name="player_previous_short">Canal anterior</string>
+    <string name="player_next_short">Canal siguiente</string>
+
+    <!-- Errores de reproducción -->
+    <string name="err_play_network">No se puede conectar con el canal. Revisa tu conexión.</string>
+    <string name="err_play_unavailable">El canal no está disponible ahora mismo (caído o bloqueado en tu país).</string>
+    <string name="err_play_forbidden">El servidor del canal ha denegado el acceso.</string>
+    <string name="err_play_format">El formato de este canal no es compatible con el reproductor.</string>
+    <string name="err_play_decoder">Tu dispositivo no puede decodificar este canal.</string>
+    <string name="err_play_generic">No se pudo reproducir el canal.</string>
+    <!-- Países -->
+    <string name="country_chip_all">País</string>
+    <string name="country_all">Todos los países</string>
+    <string name="country_international">Internacional</string>
+    <string name="country_sheet_title">Filtrar por país de emisión</string>
+    <string name="country_search">Buscar país</string>
+    <string name="country_suggested">Sugeridos</string>
+    <string name="country_az">Todos (A–Z)</string>
+    <string name="country_clear">Quitar el filtro de país</string>
+    <string name="country_none_found">Ningún país coincide con «%1$s».</string>
+    <string name="empty_favorites_country">Ninguno de tus favoritos se emite en %1$s.</string>
+    <plurals name="channel_count">
+        <item quantity="one">%1$d canal</item>
+        <item quantity="other">%1$d canales</item>
+    </plurals>
+</resources>

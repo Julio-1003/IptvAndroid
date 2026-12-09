@@ -3,15 +3,31 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!--
+        usesCleartextTraffic: muchos streams IPTV solo se sirven por HTTP.
+        La lista por defecto y los logos se piden por HTTPS siempre que la fuente lo ofrece.
+        El parser solo acepta direcciones http(s); descarta rtmp/rtsp/udp y esquemas raros.
+    -->
     <application
-        android:label="IPTV"
-        android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+        android:name=".IptvApplication"
+        android:allowBackup="true"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Iptv"
         android:usesCleartextTraffic="true">
 
+        <!--
+            configChanges: al girar el móvil no se recrea la actividad, así el directo
+            no se corta y la UI pasa a pantalla completa sin volver a cargar el canal.
+        -->
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density"
             android:exported="true"
-            android:configChanges="orientation|screenSize|keyboardHidden">
+            android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

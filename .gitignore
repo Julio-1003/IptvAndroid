@@ -1,6 +1,14 @@
 .gradle/
+.kotlin/
 build/
 app/build/
 local.properties
 .idea/
 *.iml
+.DS_Store
+captures/
+
+# Firma: nunca subir la clave ni sus contraseñas al repositorio.
+keystore.properties
+*.jks
+*.keystore

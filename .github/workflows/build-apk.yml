@@ -4,14 +4,24 @@ on:
   push:
     branches: [main, master]
     tags: ['v*']
+  pull_request:
   workflow_dispatch:
 
+# Solo lectura por defecto; el job de publicación pide escritura para sí mismo.
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE_BASE64 != '' }}
+    outputs:
+      signed: ${{ steps.flag.outputs.signed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -20,21 +30,74 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # Usa el Gradle wrapper del repositorio (misma versión en local y en CI).
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
 
-      - name: Compilar APK de depuración
-        run: gradle assembleDebug --no-daemon
+      - name: ¿Hay clave de firma?
+        id: flag
+        run: echo "signed=$HAS_KEYSTORE" >> "$GITHUB_OUTPUT"
 
-      - name: Subir APK como artefacto
-        uses: actions/upload-artifact@v4
-        with:
-          name: IptvApp-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Versión
+        run: |
+          # +100 para que siempre supere el versionCode local (3).
+          echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          fi
 
-      - name: Publicar en Releases (solo si es un tag v*)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+      - name: Tests y lint
+        run: ./gradlew testDebugUnitTest lintDebug --no-daemon
+
+      - name: Preparar clave de firma
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.SIGNING_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Compilar APK release firmado
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          SIGNING_STORE_FILE: ${{ runner.temp }}/release.jks
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p dist && cp app/build/outputs/apk/release/app-release.apk dist/IptvApp.apk
+
+      # Sin secretos (por ejemplo, en un fork) se genera el APK de depuración.
+      - name: Compilar APK debug (sin clave de firma)
+        if: env.HAS_KEYSTORE != 'true'
+        run: |
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p dist && cp app/build/outputs/apk/debug/app-debug.apk dist/IptvApp-debug.apk
+
+      - uses: actions/upload-artifact@v4
         with:
-          files: app/build/outputs/apk/debug/app-debug.apk
+          name: IptvApp
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informes
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          if-no-files-found: ignore
+
+  # Solo se publica en Releases un APK firmado con la clave de la app: uno de depuración
+  # no se podría instalar encima de las versiones anteriores.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build.outputs.signed == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: IptvApp
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
