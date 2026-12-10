@@ -45,7 +45,7 @@ class PlaylistRepository(
         val result = runCatching { parsePlaylist(file, sourceUrl) }.getOrNull()
             ?: return@withContext null
         if (result.channels.isEmpty()) return@withContext null
-        val channels = withBroadcastCountries(result.channels, sourceUrl, countryCacheFile)
+        val channels = withBroadcastCountries(ContentPolicy.apply(result.channels), sourceUrl, countryCacheFile)
         Playlist(sourceUrl, channels, result.skipped, prefs.cachedAtMillis, fromCache = true)
     }
 
@@ -89,7 +89,7 @@ class PlaylistRepository(
             prefs.cachedSourceUrl = sourceUrl
             prefs.cachedAtMillis = now
 
-            val channels = withBroadcastCountries(result.channels, sourceUrl, countryCacheFile)
+            val channels = withBroadcastCountries(ContentPolicy.apply(result.channels), sourceUrl, countryCacheFile)
             Playlist(sourceUrl, channels, result.skipped, now, fromCache = false)
         } finally {
             temp.delete()

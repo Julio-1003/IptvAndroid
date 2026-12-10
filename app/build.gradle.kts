@@ -21,8 +21,8 @@ fun signingValue(propKey: String, envKey: String): String? =
         ?: System.getenv(envKey)?.takeIf { it.isNotBlank() }
 
 // En CI el versionCode sale del número de ejecución; en local, del valor fijo.
-val appVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 3
-val appVersionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "1.2.0"
+val appVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 4
+val appVersionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "1.2.1"
 
 android {
     // [PROVISIONAL] Identificador propio: Google Play rechaza com.example.*.

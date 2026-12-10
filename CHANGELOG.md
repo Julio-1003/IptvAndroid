@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.2.1 — 10 de diciembre de 2026
+
+- **Sin canales de deportes.** Se ocultan por completo antes de construir el catálogo: no
+  aparecen en la lista, los filtros, el índice por país ni el zapping. Se excluyen los grupos de
+  deportes (Sports, Deportes…), las marcas deportivas conocidas (ESPN, DAZN, beIN, TUDN…) y los
+  nombres con palabras de deportes que no son canales de noticias. Con la lista real: 517 canales
+  ocultados, ninguno de otra temática.
+- **Panel de error más claro:** opaco, y el botón ▶ del reproductor ya no se ve por detrás.
+  Con un error, el nombre del canal y los botones ◀ ▶ siguen visibles en pantalla completa.
+- 4 tests nuevos (27 en total).
+
 ## 1.2.0 — 9 de diciembre de 2026
 
 ### Filtro por país

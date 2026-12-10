@@ -145,9 +145,11 @@ fun PlayerScreen(
             VideoSurface(
                 player = controller.player,
                 modifier = Modifier.fillMaxSize(),
+                controllerEnabled = errorMessage == null,
                 onControllerVisibilityChange = { controlsVisible = it },
             )
-            if (controlsVisible) {
+            // Con un error, los controles propios siguen visibles para poder cambiar de canal.
+            if (controlsVisible || errorMessage != null) {
                 Row(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
@@ -200,6 +202,7 @@ fun PlayerScreen(
             VideoSurface(
                 player = controller.player,
                 modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f),
+                controllerEnabled = errorMessage == null,
             )
             Column(
                 Modifier
@@ -253,6 +256,8 @@ fun PlayerScreen(
 private fun VideoSurface(
     player: Player,
     modifier: Modifier,
+    /** false mientras hay un error: los controles del reproductor (▶) no se muestran detrás del panel. */
+    controllerEnabled: Boolean = true,
     onControllerVisibilityChange: (Boolean) -> Unit = {},
 ) {
     val onVisibility by rememberUpdatedState(onControllerVisibilityChange)
@@ -272,7 +277,13 @@ private fun VideoSurface(
                 )
             }
         },
-        update = { view -> if (view.player !== player) view.player = player },
+        update = { view ->
+            if (view.player !== player) view.player = player
+            if (view.useController != controllerEnabled) {
+                if (!controllerEnabled) view.hideController()
+                view.useController = controllerEnabled
+            }
+        },
         onRelease = { view -> view.player = null },
         modifier = modifier,
     )
@@ -303,7 +314,7 @@ private fun PlaybackErrorPanel(
 ) {
     Column(
         modifier = modifier
-            .background(Color(0xCC1E1E1E), RoundedCornerShape(12.dp))
+            .background(Color(0xFF2B2B2B), RoundedCornerShape(12.dp))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
