@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.2.3 — 14 de diciembre de 2026
+
+- **Nuevo logo «Ven a Perú TV».** Icono adaptativo (símbolo VP sobre fondo blanco, dentro de
+  la zona segura), icono monocromo para los temas de Android 13+, iconos clásicos cuadrado y
+  redondo para Android 7, y banner horizontal de Google TV / Android TV con símbolo y texto.
+
 ## 1.2.2 — 14 de diciembre de 2026
 
 - **Aparece en la lista de apps de Android TV y Google TV.** La app se declara como app de TV
