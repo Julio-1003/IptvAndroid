@@ -1,0 +1,13 @@
+VEN A PERÚ TV  /  Recursos gráficos
+
+Para el logotipo completo utiliza VenAPeruTV_Transparente.png. Es una versión ampliada y aislada del diseño. Original_sobre_blanco.png conserva el recorte original sin redibujar. Para la ficha de Google Play utiliza VenAPeruTV_Android_512.png. Los archivos TV son banners horizontales con el símbolo y el nombre de la app.
+
+En el proyecto IptvAndroid, copia el contenido de res/ dentro de app/src/main/res/ conservando sus subcarpetas. En app/src/main/AndroidManifest.xml, dentro de la etiqueta de apertura de <application>, añade o actualiza estos atributos sin duplicarlos.
+
+    android:icon="@mipmap/vp_icon"
+    android:roundIcon="@mipmap/vp_icon"
+    android:banner="@mipmap/vp_banner"
+
+Para que el nombre coincida con el banner puedes cambiar android:label a "Ven a Perú TV". El icono tiene fondo blanco y versiones adaptativa, monocromática y clásica. Los recursos de TV solo aportan la imagen del lanzador. Para aparecer en Android TV, la app necesita además una actividad con la categoría LEANBACK_LAUNCHER y compatibilidad con el mando.
+
+Comprueba la vista previa del icono y del banner en móvil y televisor después de compilar.

@@ -22,11 +22,11 @@
     <application
         android:name=".IptvApplication"
         android:allowBackup="true"
-        android:banner="@drawable/tv_banner"
+        android:banner="@mipmap/vp_banner"
         android:enableOnBackInvokedCallback="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/vp_icon"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/vp_icon_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Iptv"
         android:usesCleartextTraffic="true">

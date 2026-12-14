@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.2.4 — 2026-12-14
+
+### Cambiado
+- Logo oficial «Ven a Perú TV» del paquete de marca, con un recurso por situación:
+  - Icono adaptativo (Android 8+): fondo blanco + `vp_foreground` (marca VP en zona segura).
+  - Icono temático (Android 13+): `vp_mono` (silueta monocroma).
+  - Android 7.x: iconos clásicos 48 dp cuadrado redondeado y redondo, generados desde `VenAPeruTV_Android_512.png`.
+  - Smart TV: banner `vp_banner` (marca + texto «VEN A PERÚ TV»), con los recuadros casi blancos del original limpiados.
+- Se eliminan los iconos/banner provisionales de 1.2.3 (`ic_launcher*`, `tv_banner`).
+- Originales de la marca guardados en `docs/branding/` (el 512 px es para la ficha de tienda).
+
 ## 1.2.3 — 14 de diciembre de 2026
 
 - **Nuevo logo «Ven a Perú TV».** Icono adaptativo (símbolo VP sobre fondo blanco, dentro de
