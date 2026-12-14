@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.2.2 — 14 de diciembre de 2026
+
+- **Aparece en la lista de apps de Android TV y Google TV.** La app se declara como app de TV
+  (`LEANBACK_LAUNCHER`) y trae su banner (en 5 densidades, hasta 4K), así que ya no hace falta
+  Sideload Launcher para abrirla.
+- La pantalla táctil y la TV pasan a ser opcionales (`uses-feature required="false"`): la misma
+  APK sirve para móvil, tablet y tele.
+
 ## 1.2.1 — 10 de diciembre de 2026
 
 - **Sin canales de deportes.** Se ocultan por completo antes de construir el catálogo: no

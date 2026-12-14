@@ -4,6 +4,17 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!--
+        Android TV / Google TV: la app funciona sin pantalla táctil (con el mando) y es
+        compatible con TV, pero no exclusiva de TV, así que ninguna de las dos se exige.
+    -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+
+    <!--
         usesCleartextTraffic: muchos streams IPTV solo se sirven por HTTP.
         La lista por defecto y los logos se piden por HTTPS siempre que la fuente lo ofrece.
         El parser solo acepta direcciones http(s); descarta rtmp/rtsp/udp y esquemas raros.
@@ -11,6 +22,7 @@
     <application
         android:name=".IptvApplication"
         android:allowBackup="true"
+        android:banner="@drawable/tv_banner"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -31,6 +43,8 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+                <!-- Hace que aparezca en la lista de apps de Android TV / Google TV. -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
     </application>
