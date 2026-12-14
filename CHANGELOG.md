@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.2.5 — 2026-12-14
+
+### Cambiado
+- Nombre de la app: «IPTV» → «VAP TV».
+
+### Añadido
+- Interruptor de compilación `-PhideSports=false` (o `HIDE_SPORTS=false`) para desactivar
+  el filtro de deportes/pago en pruebas locales. Por defecto sigue activo; la compilación
+  sin filtro lleva el sufijo `-prueba` en el versionName.
+
 ## 1.2.4 — 2026-12-14
 
 ### Cambiado

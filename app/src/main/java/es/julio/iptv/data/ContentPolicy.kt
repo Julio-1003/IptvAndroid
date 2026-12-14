@@ -3,6 +3,9 @@ package es.julio.iptv.data
 /**
  * Política de contenido: canales que la app no muestra nunca.
  *
+ * El filtro se puede desactivar al compilar (-PhideSports=false → BuildConfig.HIDE_SPORTS)
+ * para pruebas locales; por defecto está activo.
+ *
  * Los deportes se excluyen por completo (decisión del proyecto): buena parte de esas
  * emisiones son señales de pago redistribuidas por terceros, suelen estar geobloqueadas y
  * son las que más reclamaciones generan. Se quitan antes de construir el catálogo, así que
@@ -45,7 +48,10 @@ object ContentPolicy {
         return SPORTS_WORDS.containsMatchIn(channel.name) && groups.none { it in NEWS_GROUPS }
     }
 
-    /** Lista sin los canales excluidos; devuelve la misma lista si no hay ninguno. */
-    fun apply(channels: List<Channel>): List<Channel> =
-        if (channels.none(::isExcluded)) channels else channels.filterNot(::isExcluded)
+    /**
+     * Lista sin los canales excluidos; devuelve la misma lista si no hay ninguno
+     * o si el filtro está desactivado ([enabled] = false).
+     */
+    fun apply(channels: List<Channel>, enabled: Boolean = true): List<Channel> =
+        if (!enabled || channels.none(::isExcluded)) channels else channels.filterNot(::isExcluded)
 }

@@ -42,4 +42,11 @@ class ContentPolicyTest {
         val clean = listOf(channel("La 1", "General"))
         assertTrue(ContentPolicy.apply(clean) === clean)
     }
+
+    @Test
+    fun disabledPolicyKeepsEverything() {
+        val list = listOf(channel("La 1", "General"), channel("beIN Sports", "Sports"), channel("L1 Max", "Sports"))
+        assertTrue(ContentPolicy.apply(list, enabled = false) === list)
+        assertEquals(listOf("La 1"), ContentPolicy.apply(list, enabled = true).map { it.name })
+    }
 }

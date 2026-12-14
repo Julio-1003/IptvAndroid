@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">IPTV</string>
+    <string name="app_name">VAP TV</string>
 
     <!-- Catálogo -->
     <string name="catalog_title">Canales (%1$d)</string>

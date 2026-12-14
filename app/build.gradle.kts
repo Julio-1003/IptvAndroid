@@ -21,8 +21,14 @@ fun signingValue(propKey: String, envKey: String): String? =
         ?: System.getenv(envKey)?.takeIf { it.isNotBlank() }
 
 // En CI el versionCode sale del número de ejecución; en local, del valor fijo.
-val appVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 7
-val appVersionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "1.2.4"
+val appVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 8
+val appVersionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "1.2.5"
+
+// Filtro de deportes/pago (ContentPolicy). Activado por defecto; para una compilación de
+// prueba sin filtro: ./gradlew assembleRelease -PhideSports=false  (o HIDE_SPORTS=false).
+// Esa compilación lleva el sufijo "-prueba" en el versionName para no confundirla.
+val hideSports = (findProperty("hideSports") as String? ?: System.getenv("HIDE_SPORTS"))
+    ?.toBooleanStrictOrNull() ?: true
 
 android {
     // [PROVISIONAL] Identificador propio: Google Play rechaza com.example.*.
@@ -44,6 +50,8 @@ android {
         targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
+        if (!hideSports) versionNameSuffix = "-prueba"
+        buildConfigField("boolean", "HIDE_SPORTS", hideSports.toString())
     }
 
     signingConfigs {
@@ -85,6 +93,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     packaging {

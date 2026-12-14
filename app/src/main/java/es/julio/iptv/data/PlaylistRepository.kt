@@ -1,5 +1,6 @@
 package es.julio.iptv.data
 
+import es.julio.iptv.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.ensureActive
@@ -45,7 +46,7 @@ class PlaylistRepository(
         val result = runCatching { parsePlaylist(file, sourceUrl) }.getOrNull()
             ?: return@withContext null
         if (result.channels.isEmpty()) return@withContext null
-        val channels = withBroadcastCountries(ContentPolicy.apply(result.channels), sourceUrl, countryCacheFile)
+        val channels = withBroadcastCountries(ContentPolicy.apply(result.channels, BuildConfig.HIDE_SPORTS), sourceUrl, countryCacheFile)
         Playlist(sourceUrl, channels, result.skipped, prefs.cachedAtMillis, fromCache = true)
     }
 
@@ -89,7 +90,7 @@ class PlaylistRepository(
             prefs.cachedSourceUrl = sourceUrl
             prefs.cachedAtMillis = now
 
-            val channels = withBroadcastCountries(ContentPolicy.apply(result.channels), sourceUrl, countryCacheFile)
+            val channels = withBroadcastCountries(ContentPolicy.apply(result.channels, BuildConfig.HIDE_SPORTS), sourceUrl, countryCacheFile)
             Playlist(sourceUrl, channels, result.skipped, now, fromCache = false)
         } finally {
             temp.delete()

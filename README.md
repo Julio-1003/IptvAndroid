@@ -1,4 +1,4 @@
-# IPTV Android
+# VAP TV (IptvAndroid)
 
 App para Android que reproduce canales de TV en directo desde listas M3U. Por defecto usa
 la lista pública de [iptv-org](https://github.com/iptv-org/iptv) y permite cambiarla por
@@ -93,3 +93,13 @@ app/src/main/java/es/julio/iptv/
   direcciones `http(s)`.
 - La lista de iptv-org enlaza emisiones públicas de terceros. Antes de distribuir la app
   públicamente o en Google Play, revisa los derechos de las fuentes que vayas a ofrecer.
+
+## Compilación de prueba sin filtro de deportes
+
+Por defecto la app oculta los canales de deportes (`ContentPolicy`). Para una prueba local:
+
+```bash
+./gradlew assembleRelease -PhideSports=false   # o HIDE_SPORTS=false
+```
+
+Esa APK sale con versionName `x.y.z-prueba`. No la publiques.
