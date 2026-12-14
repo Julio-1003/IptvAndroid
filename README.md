@@ -102,4 +102,4 @@ Por defecto la app oculta los canales de deportes (`ContentPolicy`). Para una pr
 ./gradlew assembleRelease -PhideSports=false   # o HIDE_SPORTS=false
 ```
 
-Esa APK sale con versionName `x.y.z-prueba`. No la publiques.
+Esa APK lleva el mismo versionName que la normal; no la publiques.

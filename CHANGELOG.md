@@ -7,8 +7,7 @@
 
 ### Añadido
 - Interruptor de compilación `-PhideSports=false` (o `HIDE_SPORTS=false`) para desactivar
-  el filtro de deportes/pago en pruebas locales. Por defecto sigue activo; la compilación
-  sin filtro lleva el sufijo `-prueba` en el versionName.
+  el filtro de deportes/pago en pruebas locales. Por defecto sigue activo.
 
 ## 1.2.4 — 2026-12-14
 

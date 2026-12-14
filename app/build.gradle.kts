@@ -26,7 +26,6 @@ val appVersionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?
 
 // Filtro de deportes/pago (ContentPolicy). Activado por defecto; para una compilación de
 // prueba sin filtro: ./gradlew assembleRelease -PhideSports=false  (o HIDE_SPORTS=false).
-// Esa compilación lleva el sufijo "-prueba" en el versionName para no confundirla.
 val hideSports = (findProperty("hideSports") as String? ?: System.getenv("HIDE_SPORTS"))
     ?.toBooleanStrictOrNull() ?: true
 
@@ -50,7 +49,6 @@ android {
         targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
-        if (!hideSports) versionNameSuffix = "-prueba"
         buildConfigField("boolean", "HIDE_SPORTS", hideSports.toString())
     }
 
